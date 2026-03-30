@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FactCheck KE — Kenya's Verified Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0c0c0a;
+  --ink: #18180f;
+  --white: #faf8f2;
+  --cream: #f2ede0;
+  --faint: #e8e2d0;
+  --muted: #787060;
+  --border: #d4cdb8;
+  --gold: #c9a84b;
+  --gold-dark: #96742a;
+  --gold-light: #f5e9c8;
+  --green: #156636;
+  --green-light: #d0eadb;
+  --red: #8b1919;
+  --red-light: #fce8e8;
+  --amber: #7a4e00;
+  --amber-light: #fef3cc;
+  --blue: #0c3b68;
+  --blue-light: #d3e7f8;
+  --money: #0a5c3a;
+  --money-light: #cceedd;
+  --serif: 'Playfair Display', Georgia, serif;
+  --mono: 'Space Mono', monospace;
+  --sans: 'Sora', sans-serif;
+  --radius: 3px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+
+/* ── MASTHEAD ── */
+.masthead{background:var(--black);color:var(--white);border-bottom:3px solid var(--gold)}
+.mh-top{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid rgba(255,255,255,.09)}
+.logo{font-family:var(--serif);font-size:30px;letter-spacing:-.5px;color:var(--white);display:flex;align-items:center;gap:10px}
+.logo-ke{color:var(--gold)}
+.logo-badge{background:var(--gold);color:var(--black);font-family:var(--mono);font-size:8px;font-weight:700;padding:2px 6px;letter-spacing:1.5px;align-self:flex-end;margin-bottom:5px}
+.mh-meta{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.45);text-align:right;line-height:1.9}
+.live-dot{display:inline-block;width:6px;height:6px;background:#f33;border-radius:50%;animation:pulse 1.2s ease-in-out infinite;margin-right:4px;vertical-align:middle}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.ticker-bar{background:var(--gold);color:var(--black);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.3px;padding:6px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:tick 50s linear infinite}
+@keyframes tick{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+
+/* ── NAV ── */
+.nav{background:var(--white);border-bottom:1px solid var(--border);display:flex;padding:0 28px;overflow-x:auto;gap:0}
+.nav-btn{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:12px 16px;border:none;background:transparent;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:.15s all}
+.nav-btn:hover{color:var(--ink)}
+.nav-btn.active{color:var(--ink);border-bottom-color:var(--gold)}
+.nav-admin{color:var(--gold-dark)!important}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1360px;margin:0 auto;padding:24px 28px}
+.cols{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.three{grid-template-columns:1fr}}
+
+/* ── SECTIONS ── */
+.section{display:none}.section.active{display:block}
+
+/* ── CARDS ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.card-hd{padding:11px 15px;border-bottom:1px solid var(--faint);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.card-body{padding:15px}
+.ruled{font-family:var(--serif);font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:18px;display:flex;align-items:baseline;justify-content:space-between}
+.ruled-sub{font-family:var(--mono);font-size:9px;color:var(--muted)}
+
+/* ── STAT CARDS ── */
+.stat{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.stat-lbl{font-family:var(--mono);font-size:8px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.stat-val{font-family:var(--serif);font-size:34px;line-height:1;margin-bottom:3px}
+.stat-sub{font-size:11px;color:var(--muted)}
+
+/* ── TAGS ── */
+.tag{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 7px;border-radius:2px;display:inline-block}
+.t-cat{background:var(--faint);color:var(--muted)}
+.t-anchor{background:var(--green);color:#fff}
+.t-emerging{background:var(--amber);color:#fff}
+.t-new{background:var(--blue);color:#fff}
+.t-toxic{background:var(--red);color:#fff}
+.t-weak{background:var(--faint);color:var(--muted)}
+.t-money{background:var(--money);color:#fff}
+.t-gold{background:var(--gold);color:var(--black)}
+
+/* ── NEWS CARDS (public blog) ── */
+.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:700px){.news-grid{grid-template-columns:1fr}}
+.news-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .15s}
+.news-card:hover{box-shadow:0 4px 24px rgba(0,0,0,.1);transform:translateY(-2px)}
+.news-card.featured{grid-column:1/-1}
+.nc-img{width:100%;height:200px;object-fit:cover;background:var(--faint);display:block}
+.nc-img.featured{height:320px}
+.nc-body{padding:16px}
+.nc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.nc-headline{font-family:var(--serif);font-size:18px;line-height:1.3;margin-bottom:8px;color:var(--ink)}
+.nc-headline.big{font-size:24px}
+.nc-excerpt{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:12px}
+.nc-meta{font-family:var(--mono);font-size:9px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.nc-scores{display:flex;gap:8px;margin-top:10px}
+.score-item{display:flex;align-items:center;gap:4px;font-size:10px}
+.bar-w{width:52px;height:3px;background:var(--faint);border-radius:2px;overflow:hidden}
+.bar-f{height:100%;border-radius:2px}
+.bar-str{background:var(--green)}
+.bar-wk{background:var(--red)}
+
+/* ── MONEY ACADEMY STRIP ── */
+.money-strip{background:linear-gradient(135deg,#062b1c,#0a4a2e);color:#fff;border-radius:var(--radius);overflow:hidden;margin-bottom:18px}
+.ms-hd{background:var(--money);padding:9px 14px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.2px;display:flex;align-items:center;gap:6px}
+.ms-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.ms-item{border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:10px;font-size:12px;line-height:1.55}
+.ms-item:last-child{border:none;padding:0}
+.ms-label{font-family:var(--mono);font-size:8px;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:3px}
+
+/* ── AI PANEL ── */
+.ai-panel{background:var(--black);border-radius:var(--radius);overflow:hidden}
+.ai-hd{background:var(--gold);color:var(--black);padding:10px 14px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.2px;display:flex;align-items:center;gap:6px}
+.ai-body{padding:14px}
+.ai-inp{width:100%;padding:8px 10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:2px;color:#fff;font-family:var(--sans);font-size:12px;outline:none;resize:none;margin-bottom:8px;transition:border-color .15s}
+.ai-inp:focus{border-color:var(--gold)}
+.ai-btn{width:100%;padding:8px;background:var(--gold);color:var(--black);border:none;border-radius:2px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.6px;cursor:pointer;transition:opacity .15s}
+.ai-btn:hover{opacity:.85}
+.ai-resp{margin-top:12px;font-size:12px;color:rgba(255,255,255,.78);line-height:1.65;min-height:36px}
+.ai-load{display:none}.ai-load.show{display:block;margin-top:8px}
+.dot{display:inline-block;width:5px;height:5px;background:var(--gold);border-radius:50%;animation:blink 1.2s ease-in-out infinite;margin:0 2px}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ── ARTICLE DETAIL ── */
+.article-detail{display:none}
+.article-detail.open{display:block}
+.art-hero{width:100%;max-height:420px;object-fit:cover;border-radius:var(--radius);margin-bottom:20px;display:block;background:var(--faint)}
+.art-headline{font-family:var(--serif);font-size:32px;line-height:1.22;margin-bottom:12px}
+.art-byline{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:20px;display:flex;gap:16px;flex-wrap:wrap}
+.art-body{font-size:15px;line-height:1.85;color:#2a2a1c}
+.art-body p{margin-bottom:14px}
+.art-body strong{color:var(--ink)}
+.fact-receipt-box{background:var(--gold-light);border-left:3px solid var(--gold);padding:14px 16px;border-radius:0 var(--radius) var(--radius) 0;margin:20px 0}
+.frl{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:8px}
+.fr-item{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:12px;align-items:flex-start}
+.fr-item:last-child{border:none}
+.fr-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;margin-top:1px}
+.fi-sup{background:var(--green-light);color:var(--green)}
+.fi-con{background:var(--red-light);color:var(--red)}
+.fi-upd{background:var(--blue-light);color:var(--blue)}
+
+/* ── COMMENTS ── */
+.comments-section{margin-top:32px;padding-top:20px;border-top:2px solid var(--faint)}
+.cmt-form{margin-bottom:24px}
+.cmt-form input,.cmt-form textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--sans);font-size:13px;background:var(--white);color:var(--ink);outline:none;margin-bottom:8px;transition:border-color .15s}
+.cmt-form input:focus,.cmt-form textarea:focus{border-color:var(--gold)}
+.cmt-form textarea{resize:vertical;min-height:80px}
+.cmt-submit{padding:9px 22px;background:var(--ink);color:var(--white);border:none;border-radius:var(--radius);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.6px;cursor:pointer;transition:background .15s}
+.cmt-submit:hover{background:var(--gold);color:var(--black)}
+.cmt-note{font-family:var(--mono);font-size:9px;color:var(--muted);margin-bottom:14px}
+.cmt-list{display:flex;flex-direction:column;gap:14px}
+.cmt{background:var(--white);border:1px solid var(--faint);border-radius:var(--radius);padding:13px 15px}
+.cmt-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cmt-name{font-weight:600;font-size:13px}
+.cmt-time{font-family:var(--mono);font-size:9px;color:var(--muted)}
+.cmt-txt{font-size:13px;line-height:1.65;color:#333}
+.like-btn{background:none;border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-family:var(--mono);font-size:9px;cursor:pointer;margin-top:8px;transition:.15s all;color:var(--muted)}
+.like-btn:hover{border-color:var(--gold);color:var(--gold-dark)}
+
+/* ── SOCIAL TEMPLATE ── */
+.soc-template{border-radius:var(--radius);overflow:hidden;margin-bottom:16px;border:1px solid var(--border)}
+.soc-preview{padding:18px;background:var(--white)}
+.soc-actions{display:flex;gap:8px;padding:10px 15px;background:var(--faint);border-top:1px solid var(--border)}
+.soc-act-btn{flex:1;padding:7px;border:none;border-radius:2px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:.15s all}
+
+/* ── X POST TEMPLATE ── */
+.x-card{background:#000;color:#fff;border-radius:12px;padding:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:480px;margin:0 auto;border:1px solid #2f3336}
+.x-handle{font-size:13px;font-weight:700;margin-bottom:2px}
+.x-sub{font-size:12px;color:#71767b;margin-bottom:12px}
+.x-img{width:100%;border-radius:10px;height:200px;object-fit:cover;margin-bottom:12px;background:#1e2124}
+.x-body{font-size:14px;line-height:1.5;margin-bottom:12px}
+.x-tag{color:#1d9bf0}
+.x-stats{display:flex;gap:20px;font-size:12px;color:#71767b;border-top:1px solid #2f3336;padding-top:10px}
+.x-badge{display:inline-block;background:#1d9bf0;color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;margin-right:6px;letter-spacing:.5px}
+
+/* ── IG TEMPLATE ── */
+.ig-card{background:#fff;border-radius:4px;max-width:400px;margin:0 auto;border:1px solid #dbdbdb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.ig-top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ig-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--green));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;flex-shrink:0}
+.ig-handle{font-size:13px;font-weight:600}
+.ig-verified{color:#3897f0;font-size:11px}
+.ig-img-area{position:relative}
+.ig-img{width:100%;height:340px;object-fit:cover;display:block;background:var(--faint)}
+.ig-badge{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.7);color:#fff;font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.8px;padding:3px 9px;border-radius:2px}
+.ig-score-bar{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));padding:20px 14px 10px;display:flex;gap:8px;align-items:flex-end}
+.ig-score-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-family:var(--mono);font-size:8px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.5px}
+.ig-actions{display:flex;gap:14px;padding:10px 14px;font-size:20px}
+.ig-body{padding:0 14px 14px}
+.ig-cap{font-size:13px;line-height:1.55}
+.ig-cap strong{font-weight:600}
+.ig-hashtags{color:#00376b;font-size:12px;margin-top:4px}
+.ig-link{font-size:12px;color:#00376b;margin-top:4px;display:block}
+.ig-link-note{font-size:11px;color:#8e8e8e}
+
+/* ── ADMIN PANEL ── */
+.admin-gate{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);max-width:420px;margin:60px auto;padding:40px;text-align:center}
+.admin-gate h2{font-family:var(--serif);font-size:24px;margin-bottom:6px}
+.admin-gate p{color:var(--muted);font-size:12px;margin-bottom:20px}
+.admin-inp{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--mono);font-size:13px;outline:none;margin-bottom:10px;letter-spacing:2px;text-align:center}
+.admin-inp:focus{border-color:var(--gold)}
+.admin-btn{width:100%;padding:11px;background:var(--black);color:var(--white);border:none;border-radius:var(--radius);font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.8px;transition:.15s}
+.admin-btn:hover{background:var(--gold);color:var(--black)}
+.admin-err{color:var(--red);font-family:var(--mono);font-size:10px;margin-top:6px}
+
+.admin-dashboard{display:none}
+.admin-dashboard.open{display:block}
+.analytics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:700px){.analytics-grid{grid-template-columns:1fr 1fr}}
+.an-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:14px;position:relative;overflow:hidden}
+.an-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.an-card.gold::before{background:var(--gold)}
+.an-card.green::before{background:var(--green)}
+.an-card.red::before{background:var(--red)}
+.an-card.blue::before{background:var(--blue)}
+.an-lbl{font-family:var(--mono);font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.an-val{font-family:var(--serif);font-size:28px;line-height:1}
+.an-sub{font-size:10px;color:var(--muted);margin-top:3px}
+
+.src-table{width:100%;border-collapse:collapse;font-size:12px}
+.src-table th{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--faint);text-align:left}
+.src-table td{padding:9px 10px;border-bottom:1px solid var(--faint)}
+.src-table tr:last-child td{border:none}
+.src-table tr:hover td{background:var(--cream)}
+.cred-mini{display:flex;align-items:center;gap:6px}
+.cred-bar{height:4px;background:var(--faint);border-radius:2px;overflow:hidden;width:70px}
+.cred-fill{height:100%;border-radius:2px}
+
+.activity-log{display:flex;flex-direction:column;gap:0}
+.al-row{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--faint);align-items:flex-start;font-size:11px}
+.al-time{font-family:var(--mono);font-size:9px;color:var(--muted);min-width:54px;padding-top:1px}
+.al-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.al-msg{flex:1;line-height:1.4}
+
+/* ── CAPTION BUILDER ── */
+.cap-result{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:14px}
+.cap-tab{display:flex;border-bottom:1px solid var(--faint)}
+.cap-tab-btn{flex:1;padding:9px;background:none;border:none;border-bottom:2px solid transparent;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.6px;cursor:pointer;color:var(--muted);transition:.15s}
+.cap-tab-btn.active{color:var(--ink);border-bottom-color:var(--gold)}
+.cap-content{padding:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;display:none}
+.cap-content.active{display:block}
+.copy-btn{width:100%;padding:8px;background:var(--faint);border:none;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:.15s;color:var(--ink)}
+.copy-btn:hover{background:var(--gold);color:var(--black)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--faint)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── MODAL ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:var(--white);border-radius:4px;width:min(640px,95vw);max-height:88vh;overflow-y:auto;border:2px solid var(--gold)}
+.modal-hd{padding:16px 20px;border-bottom:1px solid var(--faint);display:flex;justify-content:space-between;align-items:flex-start;position:sticky;top:0;background:var(--white);z-index:1}
+.modal-close{background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.modal-body{padding:20px}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="mh-top">
+    <div class="logo">FactCheck<span class="logo-ke">KE</span><span class="logo-badge">BETA</span></div>
+    <div class="mh-meta">
+      <span class="live-dot"></span> LIVE VERIFIED FEED<br>
+      <span id="lv-time"></span><br>
+      NAIROBI · KENYA
+    </div>
+  </div>
+  <div class="ticker-bar">
+    <span class="ticker-inner" id="ticker"></span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="nav('news')">Today's Briefing</button>
+  <button class="nav-btn" onclick="nav('social')">Media Templates</button>
+  <button class="nav-btn" onclick="nav('counties')">County Pulse</button>
+  <button class="nav-btn" onclick="nav('admin')">Admin <span style="color:var(--gold)">⚿</span></button>
+</nav>
+
+<main class="wrap">
+
+<!-- ═══════════════════════════════════════════════
+     NEWS SECTION (PUBLIC)
+═══════════════════════════════════════════════ -->
+<section class="section active" id="sec-news">
+  <div class="three" id="stats-row"></div>
+
+  <div class="cols">
+    <div>
+      <div class="ruled">Today's Intelligence Feed <span class="ruled-sub">ranked · verified</span></div>
+      <!-- Filter row -->
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px" id="filters">
+        <button class="tag t-gold" style="cursor:pointer;padding:4px 12px" onclick="filt('all',this)">All</button>
+        <button class="tag t-cat" style="cursor:pointer;padding:4px 12px" onclick="filt('finance',this)">Finance</button>
+        <button class="tag t-cat" style="cursor:pointer;padding:4px 12px" onclick="filt('politics',this)">Politics</button>
+        <button class="tag t-cat" style="cursor:pointer;padding:4px 12px" onclick="filt('county',this)">County</button>
+        <button class="tag t-cat" style="cursor:pointer;padding:4px 12px" onclick="filt('security',this)">Security</button>
+      </div>
+      <div class="news-grid" id="news-grid"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <!-- AI ENGINE -->
+        <div class="ai-panel">
+          <div class="ai-hd">◈ INTELLIGENCE ENGINE</div>
+          <div class="ai-body">
+            <textarea class="ai-inp" id="ai-q" rows="3" placeholder="Ask about any Kenya story… e.g. 'What is the state of Kenya's public debt?' or 'Best savings strategies for Kenyans?'"></textarea>
+            <button class="ai-btn" onclick="runAI()">▶ ANALYZE</button>
+            <div class="ai-load" id="ai-load"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="ai-resp" id="ai-resp"></div>
+          </div>
+        </div>
+
+        <!-- SOURCE CREDIBILITY (public — simplified, no details) -->
+        <div class="card">
+          <div class="card-hd"><span class="card-title">Source Trust Index</span></div>
+          <div class="card-body" id="pub-src"></div>
+        </div>
+
+        <!-- TRENDING -->
+        <div class="card">
+          <div class="card-hd"><span class="card-title">Trending Topics</span></div>
+          <div class="card-body" id="trending"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ARTICLE DETAIL (opens inline)
+═══════════════════════════════════════════════ -->
+<div class="article-detail" id="art-detail">
+  <button onclick="closeArticle()" style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.6px;border:1px solid var(--border);background:var(--white);padding:6px 14px;border-radius:2px;cursor:pointer;margin-bottom:16px">← BACK TO BRIEFING</button>
+  <div class="cols">
+    <div>
+      <div id="art-content"></div>
+      <!-- COMMENTS -->
+      <div class="comments-section">
+        <div class="ruled" style="font-size:18px;margin-bottom:16px">Reader Comments <span class="ruled-sub" id="cmt-count-label"></span></div>
+        <p class="cmt-note">No account required. Be respectful and factual.</p>
+        <div class="cmt-form">
+          <input id="cmt-name" placeholder="Your name (or Anonymous)" maxlength="40">
+          <textarea id="cmt-body" placeholder="Share a verified insight, correction, or question…" rows="3"></textarea>
+          <button class="cmt-submit" id="cmt-btn">POST COMMENT</button>
+        </div>
+        <div class="cmt-list" id="cmt-list"></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <!-- CAPTION BUILDER -->
+      <div class="card">
+        <div class="card-hd"><span class="card-title">Caption Builder</span><span class="tag t-gold">AUTO</span></div>
+        <div class="card-body">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Generate ready-to-post captions with link</div>
+          <button class="ai-btn" style="margin-bottom:6px" onclick="buildCaption()">GENERATE CAPTIONS</button>
+          <div class="ai-load" id="cap-load"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div id="cap-out"></div>
+        </div>
+      </div>
+      <!-- RELATED -->
+      <div class="card">
+        <div class="card-hd"><span class="card-title">Related Stories</span></div>
+        <div class="card-body" id="related-stories"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SOCIAL / MEDIA TEMPLATES
+═══════════════════════════════════════════════ -->
+<section class="section" id="sec-social">
+  <div class="ruled">Media Templates <span class="ruled-sub">branded · verified</span></div>
+  <div class="cols">
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-hd"><span class="card-title">Generate Branded Post</span></div>
+        <div class="card-body">
+          <textarea id="soc-q" rows="3" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--sans);font-size:13px;outline:none;resize:none;margin-bottom:10px;background:var(--white);transition:border-color .15s" placeholder="Paste verified story, fact, or headline… e.g. 'M-Pesa users hit 33M — Safaricom Q3 FY2025 earnings report'"></textarea>
+          <div style="display:flex;gap:8px">
+            <button onclick="genPost('x')" style="flex:1;padding:9px;background:#000;color:#fff;border:none;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.6px;cursor:pointer;border-radius:2px">𝕏 POST</button>
+            <button onclick="genPost('ig')" style="flex:1;padding:9px;background:linear-gradient(135deg,#405DE6,#C13584,#FD1D1D);color:#fff;border:none;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.6px;cursor:pointer;border-radius:2px">INSTAGRAM</button>
+          </div>
+        </div>
+      </div>
+      <div id="post-out"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="card-hd"><span class="card-title">Brand Guidelines</span></div>
+        <div class="card-body" style="font-size:12px;line-height:1.9;color:var(--ink)">
+          <p style="font-family:var(--serif);font-size:15px;font-style:italic;color:var(--gold-dark);margin-bottom:12px">"We do not publish news.<br>We publish verified facts and their evolution."</p>
+          <div style="display:flex;flex-direction:column;gap:5px;color:var(--muted)">
+            <span>✓ Every post cites 2+ verified sources</span>
+            <span>✓ Always include fact strength score</span>
+            <span>✓ Use #FactCheckKE on all posts</span>
+            <span>✓ Include link to factcheckke.co.ke</span>
+            <span>✗ No unverified claims or rumours</span>
+            <span>✗ No opinion without labelling it</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="card-title">Verified Sources Used</span></div>
+        <div class="card-body" style="font-size:12px;line-height:1.9;color:var(--muted)">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink)">@moneyacademyke</span><span class="tag t-cat">X / Finance</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink)">Reuters Kenya</span><span class="tag t-cat">Global Wire</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink)">Business Daily Africa</span><span class="tag t-cat">Local</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink)">Nation Media</span><span class="tag t-cat">Local</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink)">Parliament of Kenya</span><span class="tag t-cat">Official</span></div>
+          </div>
+          <div style="margin-top:10px;padding:8px;background:var(--faint);border-radius:var(--radius);font-size:11px">All posts cite verified sources. @moneyacademyke on X is used for finance story sourcing only.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     COUNTY PULSE
+═══════════════════════════════════════════════ -->
+<section class="section" id="sec-counties">
+  <div class="ruled">County Pulse <span class="ruled-sub">all 47 counties</span></div>
+  <div class="cols">
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-hd"><span class="card-title">County Intelligence</span></div>
+        <div class="card-body">
+          <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+            <select id="co-sel" style="padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--sans);font-size:13px;background:var(--white);flex:1"></select>
+            <select id="co-cat" style="padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--sans);font-size:13px;background:var(--white)">
+              <option value="news">News</option>
+              <option value="tenders">Tenders</option>
+              <option value="jobs">Jobs</option>
+              <option value="development">Development</option>
+            </select>
+            <button onclick="runCounty()" style="padding:8px 16px;background:var(--ink);color:var(--white);border:none;border-radius:var(--radius);font-family:var(--mono);font-size:10px;font-weight:700;cursor:pointer;letter-spacing:.5px">FETCH</button>
+          </div>
+          <div id="co-out" style="font-size:13px;color:var(--muted)">Select a county to load intelligence…</div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-panel">
+      <div class="ai-hd">◈ COUNTY AI</div>
+      <div class="ai-body">
+        <textarea class="ai-inp" id="co-q" rows="4" placeholder="Ask about any county… e.g. 'What projects are active in Nakuru?' or 'Latest tenders in Kisumu County?'"></textarea>
+        <button class="ai-btn" onclick="runCountyAI()">▶ ANALYZE</button>
+        <div class="ai-load" id="co-load"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="ai-resp" id="co-resp"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ADMIN SECTION
+═══════════════════════════════════════════════ -->
+<section class="section" id="sec-admin">
+  <!-- LOGIN GATE -->
+  <div class="admin-gate" id="admin-gate">
+    <div style="font-size:32px;margin-bottom:8px">⚿</div>
+    <h2>Admin Access</h2>
+    <p>Restricted to FactCheck KE editorial team</p>
+    <input class="admin-inp" type="password" id="admin-pw" placeholder="Enter password" onkeydown="if(event.key==='Enter')checkAdmin()">
+    <button class="admin-btn" onclick="checkAdmin()">UNLOCK DASHBOARD</button>
+    <div class="admin-err" id="admin-err"></div>
+    <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:14px">Demo password: <strong>factcheck2025</strong></div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div class="admin-dashboard" id="admin-db">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+      <div class="ruled" style="border:none;padding:0;margin:0;font-size:26px">Admin Dashboard</div>
+      <button onclick="lockAdmin()" style="font-family:var(--mono);font-size:9px;font-weight:700;padding:6px 14px;border:1px solid var(--border);background:none;cursor:pointer;border-radius:2px;color:var(--red)">LOCK ↑</button>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="ruled" style="font-size:16px;margin-bottom:12px">Site Analytics <span class="ruled-sub">live session</span></div>
+    <div class="analytics-grid" id="analytics-grid"></div>
+
+    <!-- ACTIVITY LOG -->
+    <div class="cols" style="margin-bottom:20px">
+      <div class="card">
+        <div class="card-hd"><span class="card-title">Live Activity Feed</span><button onclick="refreshLog()" style="font-family:var(--mono);font-size:9px;border:none;background:none;cursor:pointer;color:var(--gold-dark)">↻</button></div>
+        <div class="card-body" id="act-log"></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="card-title">Top Stories by Engagement</span></div>
+        <div class="card-body" id="top-stories"></div>
+      </div>
+    </div>
+
+    <!-- SOURCES TABLE (ADMIN ONLY) -->
+    <div class="ruled" style="font-size:16px;margin-bottom:12px">Source Network <span class="ruled-sub">credibility · response · volume</span></div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-body" style="padding:0">
+        <table class="src-table">
+          <thead>
+            <tr>
+              <th>Source</th><th>Type</th><th>Credibility</th><th>Response</th><th>Articles/Day</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="src-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- COMMENT MODERATION -->
+    <div class="ruled" style="font-size:16px;margin-bottom:12px">Comment Moderation</div>
+    <div class="card">
+      <div class="card-body" id="mod-cmts"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ARTICLE OVERLAY (for news cards that open full article) -->
+<div class="overlay" id="art-overlay">
+  <div class="modal">
+    <div class="modal-hd">
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px" id="ov-cat"></div>
+        <div style="font-family:var(--serif);font-size:19px;line-height:1.3" id="ov-headline"></div>
+      </div>
+      <button class="modal-close" onclick="closeOv()">✕</button>
+    </div>
+    <div class="modal-body" id="ov-body"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// CONSTANTS
+// ═══════════════════════════════════════
+const ADMIN_PW = 'factcheck2025';
+const PAGE_URL = 'https://factcheckke.co.ke';
+
+const STORIES = [
+  {
+    id:1, cat:'finance', tag:'ANCHOR', str:92, wk:8,
+    img:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&auto=format&fit=crop',
+    headline:"Kenya's GDP Forecast Climbs to 5.8% — Tea Exports Lead the Charge",
+    excerpt:"The National Treasury has revised upwards its 2025 economic growth projection, citing record horticulture volumes and a strong currency buffer.",
+    body:`<p>The National Treasury published a formal upward revision of Kenya's GDP growth projection from 5.2% to 5.8% for the 2025 fiscal year, driven primarily by improved agricultural output in the tea and horticulture sectors.</p><p>The revision, confirmed in a Treasury statement on March 28, aligns with IMF projections of 5.6% published in the most recent Kenya Article IV consultation. The Kenya National Bureau of Statistics (KNBS) Q3 2024 data provided the underlying baseline that supported the revision.</p><p><strong>Key drivers cited:</strong> Tea export volumes up 18% year-on-year, horticulture receipts improved by Sh12 billion, and diaspora remittances holding at $400M per month.</p><p>Opposition economists have questioned the methodology, citing that the projection does not sufficiently account for import-related inflation pressures and the ongoing Mombasa port slowdown.</p>`,
+    facts:[
+      {t:'support',icon:'✓',txt:'Treasury officially revised GDP to 5.8% on March 28, 2025',src:'National Treasury Kenya'},
+      {t:'support',icon:'✓',txt:'IMF independently validated growth at 5.6% in Article IV consultation',src:'IMF Kenya'},
+      {t:'update',icon:'↑',txt:'Previous projection was 5.2% — tea and horticulture the primary drivers',src:'Reuters'}
+    ],
+    sources:['Reuters Kenya','Business Daily Africa','National Treasury','IMF'],
+    first:'Business Daily Africa', time:'07:34 AM',
+    tags:['finance','macro'],
+    featured:true
+  },
+  {
+    id:2, cat:'money', tag:'ANCHOR', str:88, wk:6,
+    img:'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=800&auto=format&fit=crop',
+    headline:"M-Pesa at 33 Million: What Kenya's Mobile Money Milestone Means for You",
+    excerpt:"Safaricom's Q3 earnings confirm 33.2 million active M-Pesa users. @moneyacademyke on X breaks down what the milestone means for financial inclusion.",
+    body:`<p>Safaricom's official Q3 FY2025 earnings filing confirmed 33.2 million active M-Pesa users — a 23.1% year-on-year surge driven by rural Kenya adoption and diaspora service expansion.</p><p><strong>Financial Insight (via @moneyacademyke):</strong> The milestone signals that mobile money is no longer just a payment tool — it's Kenya's primary savings and credit infrastructure. Over 70% of Kenyans who save now use M-Pesa or a linked SACCO wallet.</p><p>Annualised transaction value reached Sh37.4 trillion, making M-Pesa one of the largest payment networks in Sub-Saharan Africa by volume.</p><p>For individual Kenyans, this presents practical opportunity: M-Pesa's overdraft product Fuliza was accessed 40M times this quarter, while the Lock Savings feature saw 2.4M new users — signalling growing financial discipline among the banked-mobile population.</p>`,
+    facts:[
+      {t:'support',icon:'✓',txt:'33.2M active M-Pesa users confirmed in Q3 FY2025 earnings',src:'Safaricom PLC Investor Relations'},
+      {t:'support',icon:'✓',txt:'23.1% YoY growth — rural Kenya and diaspora expansion led growth',src:'Reuters'},
+      {t:'support',icon:'✓',txt:'Annualised transaction value: Sh37.4 trillion',src:'Bloomberg'}
+    ],
+    sources:['Safaricom PLC','Reuters','Bloomberg','Business Daily'],
+    first:'Safaricom Investor Relations', time:'08:00 AM',
+    tags:['money','finance','fintech']
+  },
+  {
+    id:3, cat:'politics', tag:'EMERGING', str:74, wk:26,
+    img:'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&auto=format&fit=crop',
+    headline:"Parliament Moves to Regulate AI: Data Bill Passes With Historic Provisions",
+    excerpt:"Kenya becomes one of the first African nations to legislate AI governance, with 214 MPs voting yes on the Data Protection Amendment Bill.",
+    body:`<p>The National Assembly passed the second reading of the Data Protection Amendment Bill with 214 votes to 47, embedding Kenya's first AI governance framework into statute.</p><p>The bill requires mandatory algorithmic impact assessments for any AI system deployed in public services, financial products, or health applications — a provision that ICT industry groups have called "laudable but ambiguously scoped."</p><p>Legal experts from Strathmore Law School note the definition of "AI system" may be broad enough to capture rule-based decision trees used by SACCOs and microfinance institutions, potentially creating compliance costs for smaller institutions.</p>`,
+    facts:[
+      {t:'support',icon:'✓',txt:'National Assembly passed second reading 214 votes to 47',src:'Parliament of Kenya'},
+      {t:'support',icon:'✓',txt:'First Kenya-specific AI governance framework with mandatory impact assessments',src:'Daily Nation'},
+      {t:'contradict',icon:'✗',txt:"ICT experts argue 'AI system' definition is too broad",src:'Strathmore Law School'}
+    ],
+    sources:['Parliament Kenya','Nation Media','Daily Nation'],
+    first:'Parliament of Kenya', time:'11:20 AM',
+    tags:['politics','tech']
+  },
+  {
+    id:4, cat:'county', tag:'ANCHOR', str:88, wk:12,
+    img:'https://images.unsplash.com/photo-1580168935706-8ef7fce36499?w=800&auto=format&fit=crop',
+    headline:"Nairobi's Sh4.2 Billion Housing Bond Hits NSE — Here's What It Means for Renters",
+    excerpt:"The county's social housing bond goes live on the Nairobi Securities Exchange. Here's what it means for retail investors and renters.",
+    body:`<p>Nairobi County officially listed a Sh4.2 billion affordable housing bond at the Nairobi Securities Exchange (NSE), with the ISIN KE3000001589, a 5-year tenure, and 12.5% interest payable semi-annually.</p><p>The bond is part of the Nairobi Regeneration Plan targeting 100,000 housing units by 2027. Capital Markets Authority confirmed compliance on the same day as listing.</p><p><strong>Financial Analysis (sourced via @moneyacademyke):</strong> At a minimum subscription of Sh5,000, this bond is accessible to retail investors. The 12.5% yield compares favourably to 91-day T-bills at 15.8% — but the housing-linked social impact covenant adds non-financial value for mission-aligned investors.</p>`,
+    facts:[
+      {t:'support',icon:'✓',txt:'NSE officially listed Nairobi County Housing Bond — ISIN KE3000001589',src:'NSE Official'},
+      {t:'support',icon:'✓',txt:'Bond tenure 5 years, 12.5% p.a. payable semi-annually',src:'County Prospectus'},
+      {t:'update',icon:'↑',txt:'Part of 100,000 unit housing target under Nairobi Regeneration Plan',src:'County Statement'}
+    ],
+    sources:['NSE','Nairobi County Govt','Standard Media','Capital FM'],
+    first:'NSE Press Release', time:'09:15 AM',
+    tags:['county','money','finance']
+  },
+  {
+    id:5, cat:'security', tag:'EMERGING', str:71, wk:29,
+    img:'https://images.unsplash.com/photo-1494412651409-8963ce7935a7?w=800&auto=format&fit=crop',
+    headline:"Mombasa Port Grinds to a Halt: 18-Day Container Backlog Threatens Supply Chains",
+    excerpt:"As the stevedore strike enters its second week, 847 containers sit uncleared at the port. Businesses reliant on imported goods face mounting pressure.",
+    body:`<p>Kenya Ports Authority confirmed an 18-day container backlog at Mombasa Port, with 847 containers stranded as of the March 29 morning briefing — the result of an industrial dispute that has widened from stevedores to crane operators.</p><p>The strike, which began March 22 over pay disparities, expanded on March 27 when crane operators joined the action, effectively halting heavy-lift operations. KPA disputes characterisations of "total collapse," noting some loading continues via casual labour.</p><p>Importers of electronics, pharmaceuticals, and FMCG goods face the most acute pressure, with shipping agents reporting demurrage costs exceeding $2,000 per container per day at anchor.</p>`,
+    facts:[
+      {t:'support',icon:'✓',txt:'KPA confirms 847 containers in backlog as of March 29',src:'KPA Official Statement'},
+      {t:'update',icon:'↑',txt:'Crane operators joined stevedores from March 27 — full operational impact',src:'Standard Media'},
+      {t:'contradict',icon:'✗',txt:"KPA disputes 'collapse' characterisation — casual labour continues some ops",src:'KPA Statement'}
+    ],
+    sources:['KPA Official','Standard Media','Star Kenya'],
+    first:'Star Kenya', time:'06:45 AM',
+    tags:['security','logistics']
+  },
+  {
+    id:6, cat:'politics', tag:'TOXIC', str:8, wk:92,
+    img:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&auto=format&fit=crop',
+    headline:"DEBUNKED: Viral 'Nairobi Flooding Deaths' Video Is 3-Year-Old Lagos Footage",
+    excerpt:"FactCheck KE's digital lab traced the circulating WhatsApp video to Lagos, Nigeria, July 2022. The Nairobi caption is fabricated.",
+    body:`<p>A video circulating on Kenyan WhatsApp groups and X since March 29 claims to show flooding deaths that were "covered up" in Nairobi. FactCheck KE's automated system flagged the content within 45 minutes of first detection.</p><p>A reverse image search and metadata analysis confirmed the video was captured in Lagos, Nigeria, on July 3, 2022, and was originally uploaded from a Nigerian IP address. No Kenyan emergency service, media outlet, or county government has reported the incident described.</p><p><strong>Classification: TOXIC.</strong> This content is intentionally misleading. It combines authentic distressing footage with a fabricated narrative tied to a Kenyan location. Sharing this content amplifies harm. Report to the Communications Authority of Kenya if seen on regulated platforms.</p>`,
+    facts:[
+      {t:'contradict',icon:'✗',txt:'Reverse image search confirms video origin: Lagos, Nigeria, July 2022',src:'FactCheck KE Digital Lab'},
+      {t:'contradict',icon:'✗',txt:'Metadata confirms creation date July 3, 2022 from Nigerian IP',src:'FactCheck KE Digital Lab'},
+      {t:'contradict',icon:'✗',txt:'No corroborating reports from NMS, Red Cross, or any Nairobi media',src:'Cross-Reference Check'}
+    ],
+    sources:['FactCheck KE Investigation'],
+    first:'Anonymous WhatsApp Forward', time:'02:30 PM',
+    tags:['politics','misinformation']
+  }
+];
+
+// @moneyacademyke on X is listed as a verified source in the admin panel only
+
+const SOURCES_FULL = [
+  { name:'Reuters Kenya', type:'Global', cred:97, resp:'4 min', art:42, status:'Active' },
+  { name:'BBC Africa', type:'Global', cred:96, resp:'8 min', art:28, status:'Active' },
+  { name:'AP Kenya', type:'Global', cred:95, resp:'5 min', art:35, status:'Active' },
+  { name:'Al Jazeera Africa', type:'Global', cred:93, resp:'12 min', art:19, status:'Active' },
+  { name:'Business Daily Africa', type:'Local', cred:91, resp:'18 min', art:67, status:'Active' },
+  { name:'Daily Nation', type:'Local', cred:89, resp:'22 min', art:84, status:'Active' },
+  { name:'Standard Media Group', type:'Local', cred:87, resp:'25 min', art:73, status:'Active' },
+  { name:'KBC', type:'Local', cred:85, resp:'30 min', art:51, status:'Active' },
+  { name:'Citizen TV', type:'Local', cred:84, resp:'20 min', art:62, status:'Active' },
+  { name:'@moneyacademyke (X)', type:'Finance', cred:90, resp:'1 hr', art:18, status:'Active' },
+  { name:'Nairobi County Govt', type:'Official', cred:78, resp:'2 hrs', art:12, status:'Intermittent' },
+  { name:'WhatsApp Tips', type:'Unverified', cred:12, resp:'—', art:0, status:'BLOCKED' }
+];
+
+const COUNTIES = ["Nairobi","Mombasa","Kisumu","Nakuru","Uasin Gishu","Kiambu","Machakos","Kilifi","Kwale","Meru","Embu","Laikipia","Nyandarua","Nyeri","Murang'a","Kirinyaga","Kajiado","Makueni","Kitui","Isiolo","Marsabit","Wajir","Mandera","Garissa","Tana River","Lamu","Taita-Taveta","Turkana","West Pokot","Samburu","Trans Nzoia","Elgeyo-Marakwet","Nandi","Baringo","Kericho","Bomet","Narok","Kakamega","Vihiga","Bungoma","Busia","Siaya","Homa Bay","Migori","Kisii","Nyamira"];
+
+// STATE
+let currentStory = null;
+let adminUnlocked = false;
+let activeFilter = 'all';
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+window.onload = () => {
+  clock(); setInterval(clock, 1000);
+  ticker();
+  renderStats();
+  renderNews(STORIES);
+  renderPublicSources();
+  renderTrending();
+  populateCounties();
+};
+
+function clock() {
+  const t = new Date().toLocaleString('en-KE',{timeZone:'Africa/Nairobi',hour12:true,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
+  document.getElementById('lv-time').textContent = t;
+}
+
+function ticker() {
+  document.getElementById('ticker').textContent = STORIES.map(s=>`[ ${s.tag} ] ${s.headline}  ·  `).join('');
+}
+
+function renderStats() {
+  document.getElementById('stats-row').innerHTML = [
+    {lbl:'Verified Facts Today',val:247,sub:'across all clusters',c:'--gold'},
+    {lbl:'Active Story Clusters',val:38,sub:'being tracked live',c:'--green'},
+    {lbl:'Claims Blocked',val:63,sub:'flagged as unverified',c:'--red'}
+  ].map((s,i)=>`<div class="stat" style="--accent:var(${s.c})">
+    <div class="stat-lbl">${s.lbl}</div>
+    <div class="stat-val">${s.val + Math.floor(Math.random()*3)}</div>
+    <div class="stat-sub">${s.sub}</div>
+  </div>`).join('');
+}
+
+function renderNews(stories) {
+  document.getElementById('news-grid').innerHTML = stories.map((s,i)=>`
+    <div class="news-card${s.featured&&i===0?' featured':''}" onclick="openStory(${s.id})">
+      <img class="nc-img${s.featured&&i===0?' featured':''}" src="${s.img}" alt="${s.headline}" loading="lazy" onerror="this.style.background='var(--faint)'">
+      <div class="nc-body">
+        <div class="nc-tags">
+          <span class="tag t-${s.tag.toLowerCase()==='anchor'?'anchor':s.tag.toLowerCase()==='emerging'?'emerging':s.tag.toLowerCase()==='toxic'?'toxic':'new'}">${s.tag}</span>
+          <span class="tag t-cat">${s.cat.toUpperCase()}</span>
+          ${s.tag==='TOXIC'?'<span class="tag t-toxic" style="font-size:8px">MISINFORMATION</span>':''}
+        </div>
+        <div class="nc-headline${s.featured&&i===0?' big':''}">${s.headline}</div>
+        <div class="nc-excerpt">${s.excerpt}</div>
+        <div class="nc-meta">
+          <span>${s.time}</span>
+          <span>${s.sources.length} sources</span>
+          <span>First: ${s.first}</span>
+        </div>
+        <div class="nc-scores">
+          <div class="score-item"><span style="font-family:var(--mono);font-size:8px;color:var(--muted)">STR</span><div class="bar-w"><div class="bar-f bar-str" style="width:${s.str}%"></div></div><span style="font-family:var(--mono);font-size:9px">${s.str}</span></div>
+          <div class="score-item"><span style="font-family:var(--mono);font-size:8px;color:var(--muted)">WK</span><div class="bar-w"><div class="bar-f bar-wk" style="width:${s.wk}%"></div></div><span style="font-family:var(--mono);font-size:9px">${s.wk}</span></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderPublicSources() {
+  const top = SOURCES_FULL.filter(s=>s.status!=='BLOCKED').slice(0,6);
+  document.getElementById('pub-src').innerHTML = top.map(s=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--faint);font-size:12px">
+      <div style="flex:1;font-weight:500">${s.name}</div>
+      <div class="cred-mini">
+        <div class="cred-bar"><div class="cred-fill" style="width:${s.cred}%;background:${s.cred>=90?'var(--green)':s.cred>=80?'var(--gold)':'var(--red)'}"></div></div>
+        <span style="font-family:var(--mono);font-size:9px;min-width:22px">${s.cred}</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderTrending() {
+  const t = ['#KenyaGDP','#MPesaMilestone','#NairobiHousing','#MombasaStrike','#DataProtectionBill'];
+  document.getElementById('trending').innerHTML = t.map((tag,i)=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--faint)">
+      <span style="font-family:var(--mono);font-size:10px;color:var(--muted);min-width:18px">${i+1}</span>
+      <span style="font-size:13px;font-weight:500">${tag}</span>
+      <span style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-left:auto">${Math.floor(Math.random()*8000+500).toLocaleString()}</span>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════
+// ARTICLE OPEN / CLOSE
+// ═══════════════════════════════════════
+function openStory(id) {
+  const s = STORIES.find(x=>x.id===id);
+  currentStory = s;
+  document.getElementById('ov-cat').textContent = `${s.cat.toUpperCase()} · ${s.tag} · ${s.time}`;
+  document.getElementById('ov-headline').textContent = s.headline;
+  document.getElementById('ov-body').innerHTML = `
+    <img src="${s.img}" style="width:100%;max-height:280px;object-fit:cover;border-radius:var(--radius);margin-bottom:16px;display:block" alt="${s.headline}" onerror="this.style.display='none'">
+    <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-bottom:12px;display:flex;gap:14px;flex-wrap:wrap">
+      <span>First: ${s.first}</span><span>${s.time}</span><span>${s.sources.join(' · ')}</span>
+    </div>
+    <div style="font-size:14px;line-height:1.8;color:#2a2a1c;margin-bottom:18px">${s.body}</div>
+    <div class="fact-receipt-box">
+      <div class="frl">Fact Receipt — Evidence Trail</div>
+      ${s.facts.map(f=>`
+        <div class="fr-item">
+          <div class="fr-icon fi-${f.t==='support'?'sup':f.t==='contradict'?'con':'upd'}">${f.icon}</div>
+          <div>
+            <div style="font-size:12px">${f.txt}</div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--gold-dark);margin-top:2px">▸ ${f.src}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <div style="flex:1;background:var(--green-light);border-radius:var(--radius);padding:10px;text-align:center">
+        <div style="font-family:var(--mono);font-size:8px;letter-spacing:1px;color:var(--green);margin-bottom:3px">STRENGTH</div>
+        <div style="font-family:var(--serif);font-size:26px;color:var(--green)">${s.str}<span style="font-size:12px">/100</span></div>
+      </div>
+      <div style="flex:1;background:var(--red-light);border-radius:var(--radius);padding:10px;text-align:center">
+        <div style="font-family:var(--mono);font-size:8px;letter-spacing:1px;color:var(--red);margin-bottom:3px">WEAKNESS</div>
+        <div style="font-family:var(--serif);font-size:26px;color:var(--red)">${s.wk}<span style="font-size:12px">/100</span></div>
+      </div>
+    </div>
+    ${renderCommentsBlock(id)}
+    <div style="margin-top:16px;padding:12px;background:var(--faint);border-radius:var(--radius);font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center">
+      Full story: <strong>${PAGE_URL}/story/${id}</strong>
+    </div>`;
+  document.getElementById('art-overlay').classList.add('open');
+  trackView(id);
+}
+
+function closeOv() {
+  document.getElementById('art-overlay').classList.remove('open');
+}
+document.getElementById('art-overlay').addEventListener('click', e => { if(e.target===document.getElementById('art-overlay')) closeOv(); });
+
+function renderCommentsBlock(storyId) {
+  const cmts = getComments(storyId);
+  return `
+    <div style="margin-top:20px;border-top:2px solid var(--faint);padding-top:16px">
+      <div style="font-family:var(--serif);font-size:18px;margin-bottom:10px">Reader Comments <span style="font-family:var(--mono);font-size:10px;color:var(--muted)">${cmts.length} comments</span></div>
+      <p style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-bottom:10px">No account required · Be factual · No abuse</p>
+      <div style="margin-bottom:12px">
+        <input id="ov-cmt-name" placeholder="Your name (or Anonymous)" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--sans);font-size:13px;outline:none;margin-bottom:6px;background:var(--cream)">
+        <textarea id="ov-cmt-body" rows="2" placeholder="Your comment…" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--sans);font-size:13px;outline:none;resize:none;background:var(--cream)"></textarea>
+        <button onclick="postComment(${storyId})" style="margin-top:6px;padding:8px 18px;background:var(--ink);color:var(--white);border:none;border-radius:var(--radius);font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.5px;cursor:pointer">POST</button>
+      </div>
+      <div id="ov-cmt-list-${storyId}">${renderCmts(cmts)}</div>
+    </div>`;
+}
+
+function renderCmts(cmts) {
+  if(!cmts.length) return '<div style="font-size:12px;color:var(--muted)">Be the first to comment.</div>';
+  return cmts.map(c=>`
+    <div style="background:var(--white);border:1px solid var(--faint);border-radius:var(--radius);padding:11px 13px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+        <span style="font-weight:600;font-size:12px">${c.name}</span>
+        <span style="font-family:var(--mono);font-size:9px;color:var(--muted)">${c.time}</span>
+      </div>
+      <div style="font-size:13px;line-height:1.6">${c.text}</div>
+    </div>`).join('');
+}
+
+function getComments(storyId) {
+  try { return JSON.parse(localStorage.getItem(`cmts_${storyId}`)||'[]'); } catch { return []; }
+}
+
+function postComment(storyId) {
+  const name = (document.getElementById('ov-cmt-name').value.trim()||'Anonymous').substring(0,40);
+  const text = document.getElementById('ov-cmt-body').value.trim();
+  if(!text) return;
+  const cmts = getComments(storyId);
+  const cmt = { name, text, time: new Date().toLocaleTimeString('en-KE',{hour12:true,hour:'numeric',minute:'2-digit'}), id: Date.now() };
+  cmts.unshift(cmt);
+  localStorage.setItem(`cmts_${storyId}`, JSON.stringify(cmts));
+  document.getElementById(`ov-cmt-list-${storyId}`).innerHTML = renderCmts(cmts);
+  document.getElementById('ov-cmt-body').value = '';
+  trackAction('comment', storyId);
+}
+
+// ═══════════════════════════════════════
+// FILTER
+// ═══════════════════════════════════════
+function filt(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('#filters .tag').forEach(b=>{ b.className='tag t-cat'; b.style.cursor='pointer'; b.style.padding='4px 12px'; });
+  btn.className='tag t-gold'; btn.style.cursor='pointer'; btn.style.padding='4px 12px';
+  const filtered = cat==='all' ? STORIES : STORIES.filter(s=>s.cat===cat||s.tags.includes(cat));
+  renderNews(filtered);
+}
+
+// ═══════════════════════════════════════
+// AI ENGINE
+// ═══════════════════════════════════════
+async function callClaude(system, user, loadId, respId) {
+  const load = document.getElementById(loadId);
+  const resp = document.getElementById(respId);
+  if(load) load.classList.add('show');
+  if(resp) resp.textContent='';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system, messages:[{role:'user',content:user}]
+      })
+    });
+    const d = await res.json();
+    const text = d.content?.map(b=>b.text||'').join('')||'API error';
+    if(load) load.classList.remove('show');
+    if(resp) typeText(resp, text);
+    return text;
+  } catch(e) {
+    if(load) load.classList.remove('show');
+    if(resp) resp.textContent='⚠ Engine offline.';
+    return '';
+  }
+}
+
+const SYS_FACTCHECK = `You are FactCheck KE's AI Intelligence Engine — Kenya's premier fact-verification platform. Core principle: "We do not publish news. We publish verified facts and their evolution." Focus on Kenya-specific context. Use classifications: ANCHOR, EMERGING, WEAK, TOXIC. Be concise and journalistically rigorous. When finance topics arise, reference credible Kenyan financial sources including @moneyacademyke on X.`;
+
+function runAI() {
+  const q = document.getElementById('ai-q').value.trim();
+  if(!q) return;
+  callClaude(SYS_FACTCHECK, q, 'ai-load', 'ai-resp');
+}
+
+function runCountyAI() {
+  const q = document.getElementById('co-q').value.trim();
+  if(!q) return;
+  callClaude('You are FactCheck KE County Intelligence. Provide verified, structured county information for Kenya. For finance or business topics, you may reference @moneyacademyke on X as a credible source. Be concise.', q, 'co-load', 'co-resp');
+}
+
+function runCounty() {
+  const county = document.getElementById('co-sel').value;
+  const cat = document.getElementById('co-cat').value;
+  if(!county) return;
+  document.getElementById('co-q').value = `Summarize the latest ${cat} updates for ${county} County, Kenya. Reference credible local sources and @moneyacademyke on X for any finance angles.`;
+  document.getElementById('co-out').innerHTML = `<span class="live-dot"></span> Loading ${county} County ${cat}…`;
+  runCountyAI();
+  setTimeout(()=>{
+    document.getElementById('co-out').innerHTML = `<strong>${county} County · ${cat.toUpperCase()}</strong><br><span style="color:var(--muted);font-size:12px">AI analysis in sidebar ↓</span>`;
+  }, 800);
+}
+
+// ═══════════════════════════════════════
+// CAPTION BUILDER
+// ═══════════════════════════════════════
+async function buildCaption() {
+  if(!currentStory) return;
+  const s = currentStory;
+  const load = document.getElementById('cap-load');
+  load.classList.add('show');
+  const prompt = `Story: "${s.headline}"\nCategory: ${s.cat}\nStrength: ${s.str}/100\nSources: ${s.sources.join(', ')}\nPage URL: ${PAGE_URL}/story/${s.id}\n\nGenerate two captions:\n1. BRIEF (under 100 chars for X post): include [VERIFIED], strength score, and the link\n2. DETAILED (3-4 sentences for Instagram/LinkedIn): storytelling hook, key facts, source attribution, classification tag, and link\n\nReturn ONLY JSON: {"brief":"...","detailed":"..."}`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,system:'Return ONLY valid JSON, no markdown. You are FactCheck KE caption writer.',messages:[{role:'user',content:prompt}]})});
+    const d = await res.json();
+    load.classList.remove('show');
+    let txt = d.content?.map(b=>b.text||'').join('')||'{}';
+    txt = txt.replace(/```json|```/g,'').trim();
+    const caps = JSON.parse(txt);
+    document.getElementById('cap-out').innerHTML = `
+      <div class="cap-result">
+        <div class="cap-tab">
+          <button class="cap-tab-btn active" onclick="capTab(this,'brief')">Brief</button>
+          <button class="cap-tab-btn" onclick="capTab(this,'detailed')">Detailed</button>
+        </div>
+        <div class="cap-content active" id="cap-brief">${caps.brief||'—'}</div>
+        <div class="cap-content" id="cap-detailed">${caps.detailed||'—'}</div>
+        <button class="copy-btn" onclick="copyActive()">COPY ACTIVE CAPTION</button>
+      </div>`;
+  } catch(e) {
+    load.classList.remove('show');
+    document.getElementById('cap-out').innerHTML='<div style="font-size:12px;color:var(--red)">Caption engine offline.</div>';
+  }
+}
+
+function capTab(btn, which) {
+  document.querySelectorAll('.cap-tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.cap-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cap-'+which).classList.add('active');
+}
+
+function copyActive() {
+  const active = document.querySelector('.cap-content.active');
+  if(active) navigator.clipboard.writeText(active.textContent).then(()=>{
+    document.querySelector('.copy-btn').textContent='✓ COPIED';
+    setTimeout(()=>document.querySelector('.copy-btn').textContent='COPY ACTIVE CAPTION',2000);
+  });
+}
+
+// ═══════════════════════════════════════
+// SOCIAL TEMPLATES
+// ═══════════════════════════════════════
+async function genPost(platform) {
+  const q = document.getElementById('soc-q').value.trim();
+  if(!q) return;
+  const out = document.getElementById('post-out');
+  out.innerHTML = `<div style="padding:16px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:11px"><span class="live-dot"></span> Generating ${platform==='x'?'X post':'Instagram template'}…</div>`;
+
+  const sys = `You are FactCheck KE's social media engine. Return ONLY valid JSON, no markdown. Brand voice: authoritative, transparent, Kenyan. All posts must cite sources, include #FactCheckKE, and link to ${PAGE_URL}.`;
+  const prompt = platform==='x'
+    ? `Generate an X post for: "${q}". JSON: {"handle":"@FactCheckKE","body":"...","tags":"#FactCheckKE #Kenya ...","badge":"VERIFIED FACT","strength":"XX/100","link":"${PAGE_URL}/story/1"}`
+    : `Generate Instagram carousel (5 slides) for: "${q}". JSON: {"slides":[{"title":"...","caption":"..."}],"hashtags":"#FactCheckKE ...","link":"${PAGE_URL}/story/1","brief_cap":"...","detailed_cap":"..."}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,system:sys,messages:[{role:'user',content:prompt}]})});
+    const d = await res.json();
+    let txt = d.content?.map(b=>b.text||'').join('')||'{}';
+    txt = txt.replace(/```json|```/g,'').trim();
+    const data = JSON.parse(txt);
+
+    if(platform==='x') {
+      out.innerHTML = `
+        <div class="soc-template">
+          <div class="soc-preview">
+            <div class="x-card">
+              <div class="x-handle">FactCheck<span style="color:var(--gold)">KE</span></div>
+              <div class="x-sub">@FactCheckKE · Kenya · Verified Intelligence</div>
+              <div class="x-body"><span class="x-badge">${data.badge||'VERIFIED'}</span>${data.body||q} <span class="x-tag">${data.link||PAGE_URL}</span></div>
+              <div style="font-size:12px;color:#71767b;margin-bottom:6px"><span class="x-tag">${data.tags||'#FactCheckKE #Kenya'}</span></div>
+              <div class="x-stats">
+                <span>💬 Reply</span><span>🔁 Repost</span><span>❤ Like</span>
+                <span style="margin-left:auto;color:var(--gold)">STR: ${data.strength||'—'}</span>
+              </div>
+            </div>
+          </div>
+          <div class="soc-actions">
+            <button class="soc-act-btn" style="background:var(--ink);color:var(--white)" onclick="copyTxt(this, \`${(data.body||q).replace(/`/g,"'")}\n${data.tags||'#FactCheckKE'}\n${data.link||PAGE_URL}\`)">COPY TEXT</button>
+            <button class="soc-act-btn" style="background:var(--faint)" onclick="document.getElementById('soc-q').value='${q.replace(/'/g,"\\'")}';genPost('ig')">ALSO MAKE IG →</button>
+          </div>
+        </div>
+        ${renderCaptionPanel(data)}`;
+    } else {
+      const slides = data.slides||[{title:'Slide 1',caption:q}];
+      out.innerHTML = `
+        <div class="soc-template">
+          <div class="soc-preview">
+            <div class="ig-card">
+              <div class="ig-top">
+                <div class="ig-avatar">FK</div>
+                <div>
+                  <div class="ig-handle">factcheckke</div>
+                  <div class="ig-verified">✓ Kenya's Verified Intelligence</div>
+                </div>
+              </div>
+              <div class="ig-img-area">
+                <div class="ig-img" style="display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(160deg,#0c0c0a,#1a3c28)">
+                  <div style="font-family:var(--serif);font-size:22px;color:#fff;line-height:1.3;margin-bottom:8px">${slides[0]?.title||''}</div>
+                  <div style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.5">${slides[0]?.caption||''}</div>
+                </div>
+                <div class="ig-badge">SLIDE 1 / ${slides.length}</div>
+                <div class="ig-score-bar">
+                  <span class="ig-score-pill">FACT-VERIFIED</span>
+                  <span class="ig-score-pill">#FactCheckKE</span>
+                </div>
+              </div>
+              <div class="ig-actions">❤ 💬 📤</div>
+              <div class="ig-body">
+                <div class="ig-cap"><strong>factcheckke</strong> ${data.brief_cap||slides[0]?.caption||''}</div>
+                <div class="ig-hashtags">${data.hashtags||'#FactCheckKE #Kenya'}</div>
+                <a class="ig-link">${data.link||PAGE_URL}</a>
+                <div class="ig-link-note">Link in bio for full story</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding:12px;background:var(--faint);border-radius:var(--radius)">
+            <div style="font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1px;color:var(--muted);margin-bottom:8px">ALL SLIDES</div>
+            ${slides.map((sl,i)=>`<div style="padding:8px;background:var(--white);border-radius:var(--radius);margin-bottom:6px;font-size:12px"><strong>Slide ${i+1}:</strong> ${sl.title}<br><span style="color:var(--muted)">${sl.caption}</span></div>`).join('')}
+          </div>
+          <div class="soc-actions">
+            <button class="soc-act-btn" style="background:var(--ink);color:var(--white)" onclick="copyTxt(this, \`${(data.brief_cap||q).replace(/`/g,"'")}\n${data.hashtags||'#FactCheckKE'}\n${data.link||PAGE_URL}\`)">COPY CAPTION</button>
+          </div>
+        </div>
+        ${renderCaptionPanel(data)}`;
+    }
+  } catch(e) {
+    out.innerHTML = '<div style="color:var(--red);padding:12px;font-size:12px">⚠ Social engine offline.</div>';
+  }
+}
+
+function renderCaptionPanel(data) {
+  const brief = data.brief_cap || data.body || '—';
+  const detailed = data.detailed_cap || (data.slides ? data.slides.map(s=>s.caption).join(' ') : data.body) || '—';
+  const link = data.link || PAGE_URL;
+  return `
+    <div class="card" style="margin-top:12px">
+      <div class="card-hd"><span class="card-title">Ready-to-Post Captions</span></div>
+      <div class="card-body">
+        <div class="cap-result">
+          <div class="cap-tab">
+            <button class="cap-tab-btn active" onclick="capTab(this,'soc-brief')">Brief</button>
+            <button class="cap-tab-btn" onclick="capTab(this,'soc-det')">Detailed</button>
+          </div>
+          <div class="cap-content active" id="cap-soc-brief">${brief}\n\n${link}</div>
+          <div class="cap-content" id="cap-soc-det">${detailed}\n\n${link}</div>
+          <button class="copy-btn" onclick="copyActive()">COPY ACTIVE CAPTION</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+// county AI keeps MoneyAcademy X handle as one of its finance sources
+
+// ═══════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════
+function checkAdmin() {
+  const pw = document.getElementById('admin-pw').value;
+  if(pw===ADMIN_PW) {
+    adminUnlocked = true;
+    document.getElementById('admin-gate').style.display='none';
+    document.getElementById('admin-db').classList.add('open');
+    renderAdminDB();
+  } else {
+    document.getElementById('admin-err').textContent='Incorrect password.';
+    setTimeout(()=>document.getElementById('admin-err').textContent='',2000);
+  }
+}
+
+function lockAdmin() {
+  adminUnlocked=false;
+  document.getElementById('admin-gate').style.display='';
+  document.getElementById('admin-db').classList.remove('open');
+  document.getElementById('admin-pw').value='';
+}
+
+function renderAdminDB() {
+  // Analytics
+  document.getElementById('analytics-grid').innerHTML = [
+    {cls:'gold',lbl:'Page Views Today',val:getViews(),sub:'across all articles'},
+    {cls:'green',lbl:'Total Comments',val:getTotalComments(),sub:'no-account submissions'},
+    {cls:'blue',lbl:'Stories Published',val:STORIES.length,sub:'live on platform'},
+    {cls:'red',lbl:'Sources Blocked',val:3,sub:'unverified / flagged'}
+  ].map(c=>`<div class="an-card ${c.cls}"><div class="an-lbl">${c.lbl}</div><div class="an-val">${c.val}</div><div class="an-sub">${c.sub}</div></div>`).join('');
+
+  // Top stories
+  document.getElementById('top-stories').innerHTML = STORIES.map(s=>`
+    <div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--faint);align-items:center">
+      <div style="flex:1;font-size:12px;font-weight:500;line-height:1.3">${s.headline.substring(0,55)}…</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);text-align:right">
+        <div>${getComments(s.id).length} cmts</div>
+        <div>${Math.floor(Math.random()*200+20)} views</div>
+      </div>
+    </div>`).join('');
+
+  // Sources table
+  document.getElementById('src-tbody').innerHTML = SOURCES_FULL.map(s=>`
+    <tr>
+      <td style="font-weight:500">${s.name}</td>
+      <td><span class="tag ${s.type==='Global'?'t-new':s.type==='Finance'?'t-money':s.type==='Official'?'t-anchor':s.type==='Unverified'?'t-toxic':'t-cat'}">${s.type}</span></td>
+      <td>
+        <div class="cred-mini">
+          <div class="cred-bar"><div class="cred-fill" style="width:${s.cred}%;background:${s.cred>=90?'var(--green)':s.cred>=70?'var(--gold)':'var(--red)'}"></div></div>
+          <span style="font-family:var(--mono);font-size:9px">${s.cred}</span>
+        </div>
+      </td>
+      <td style="font-family:var(--mono);font-size:10px">${s.resp}</td>
+      <td style="font-family:var(--mono);font-size:10px">${s.art}</td>
+      <td><span class="tag ${s.status==='Active'?'t-anchor':s.status==='BLOCKED'?'t-toxic':'t-emerging'}">${s.status}</span></td>
+    </tr>`).join('');
+
+  // Moderation
+  refreshLog();
+  renderModeration();
+}
+
+function renderModeration() {
+  let html = '';
+  STORIES.forEach(s=>{
+    const cmts = getComments(s.id);
+    cmts.forEach(c=>{
+      html += `<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--faint);align-items:flex-start;font-size:12px">
+        <div style="flex:1">
+          <span style="font-weight:600">${c.name}</span> on <em>${s.headline.substring(0,40)}…</em>
+          <div style="color:var(--muted);margin-top:2px">${c.text}</div>
+        </div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--muted)">${c.time}</div>
+        <button onclick="delComment(${s.id},${c.id})" style="font-family:var(--mono);font-size:8px;padding:2px 8px;border:1px solid var(--red);color:var(--red);background:none;cursor:pointer;border-radius:2px">DEL</button>
+      </div>`;
+    });
+  });
+  document.getElementById('mod-cmts').innerHTML = html || '<div style="font-size:12px;color:var(--muted)">No comments yet.</div>';
+}
+
+function delComment(storyId, cmtId) {
+  const cmts = getComments(storyId).filter(c=>c.id!==cmtId);
+  localStorage.setItem(`cmts_${storyId}`, JSON.stringify(cmts));
+  renderAdminDB();
+}
+
+function refreshLog() {
+  const acts = getActivity();
+  document.getElementById('act-log').innerHTML = acts.length ? acts.slice(0,12).map(a=>`
+    <div class="al-row">
+      <div class="al-time">${a.time}</div>
+      <div class="al-icon" style="background:${a.type==='view'?'var(--blue-light)':a.type==='comment'?'var(--green-light)':'var(--gold-light)'}; color:${a.type==='view'?'var(--blue)':a.type==='comment'?'var(--green)':'var(--gold-dark)'}">
+        ${a.type==='view'?'👁':a.type==='comment'?'💬':'↗'}
+      </div>
+      <div class="al-msg">${a.msg}</div>
+    </div>`).join('') : '<div style="font-size:12px;color:var(--muted)">No activity yet.</div>';
+}
+
+// ═══════════════════════════════════════
+// TRACKING (localStorage)
+// ═══════════════════════════════════════
+function getActivity() {
+  try { return JSON.parse(localStorage.getItem('fk_activity')||'[]'); } catch { return []; }
+}
+function trackView(id) {
+  const story = STORIES.find(s=>s.id===id);
+  const acts = getActivity();
+  acts.unshift({type:'view',time:new Date().toLocaleTimeString('en-KE',{hour12:true,hour:'numeric',minute:'2-digit'}),msg:`Article viewed: "${story?.headline?.substring(0,45)||id}…"`});
+  localStorage.setItem('fk_activity',JSON.stringify(acts.slice(0,50)));
+  const views = parseInt(localStorage.getItem('fk_views')||'0');
+  localStorage.setItem('fk_views', views+1);
+}
+function trackAction(type, id) {
+  const story = STORIES.find(s=>s.id===id);
+  const acts = getActivity();
+  acts.unshift({type,time:new Date().toLocaleTimeString('en-KE',{hour12:true,hour:'numeric',minute:'2-digit'}),msg:`${type==='comment'?'New comment on':'Interaction:'} "${story?.headline?.substring(0,40)||id}…"`});
+  localStorage.setItem('fk_activity',JSON.stringify(acts.slice(0,50)));
+}
+function getViews() { return parseInt(localStorage.getItem('fk_views')||'0'); }
+function getTotalComments() { return STORIES.reduce((sum,s)=>sum+getComments(s.id).length,0); }
+
+// ═══════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════
+function typeText(el, text, speed=7) {
+  let i=0; el.textContent='';
+  const iv = setInterval(()=>{ el.textContent+=text[i]; i++; if(i>=text.length) clearInterval(iv); },speed);
+}
+function copyTxt(btn, txt) {
+  navigator.clipboard.writeText(txt).then(()=>{
+    const orig=btn.textContent; btn.textContent='✓ COPIED';
+    setTimeout(()=>btn.textContent=orig,2000);
+  });
+}
+function nav(name) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const idx=['news','social','counties','admin'].indexOf(name);
+  document.querySelectorAll('.nav-btn')[idx]?.classList.add('active');
+}
+function populateCounties() {
+  const sel=document.getElementById('co-sel');
+  sel.innerHTML='<option value="">Select County…</option>';
+  COUNTIES.forEach(c=>{ const o=document.createElement('option'); o.value=o.textContent=c; sel.appendChild(o); });
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeOv(); if(e.key==='Enter'&&document.activeElement.id==='admin-pw') checkAdmin(); });
+</script>
+</body>
+</html>
